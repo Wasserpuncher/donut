@@ -62,6 +62,8 @@ PHI_STEP = 0.02                # around the central axis
 def _torus_points(step_theta=THETA_STEP, step_phi=PHI_STEP):
     """Yield (x, y, z, nx, ny, nz): un-rotated surface points and their
     outward unit normals, covering the full (theta, phi) domain."""
+    if not all(math.isfinite(step) and step > 0 for step in (step_theta, step_phi)):
+        raise ValueError("sampling steps must be positive and finite")
     theta = 0.0
     while theta < 2.0 * math.pi:
         ct, st = math.cos(theta), math.sin(theta)

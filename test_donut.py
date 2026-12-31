@@ -20,6 +20,12 @@ class TestTorusGeometry(unittest.TestCase):
 
     TOL = 1e-9
 
+    def test_invalid_step_fails_before_first_point(self):
+        for step in (0, -1, math.inf, math.nan):
+            with self.subTest(step=step), self.assertRaises(ValueError):
+                next(donut.surface_points(step))
+        self.assertEqual(len(list(donut.surface_points(math.pi))), 4)
+
     def test_points_lie_on_torus(self):
         n = 0
         for x, y, z in donut.surface_points():
